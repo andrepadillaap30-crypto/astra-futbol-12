@@ -35,7 +35,68 @@ main{padding:24px 0 36px}.filters{gap:12px}.filters select,.search{min-width:0;h
 <div class="wrap"><nav aria-label="Navegación principal"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1L25 15 39 20 25 25 20 39 15 25 1 20 15 15Z" fill="#68ebc3"/><path d="M20 12L23 18 29 20 23 22 20 28 17 22 11 20 17 18Z" fill="#0d3447"/></svg>ASTRA <small>FÚTBOL</small></div>
 <div class="tabs"><button id="all" aria-pressed="true">Partidos</button><button id="saved" aria-pressed="false">Guardados <span id="savedCount">0</span></button></div><button id="help" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01"/></svg>Guía</button></nav>
 <div class="hero"><div class="eyebrow">Lectura de partido · Líneas individuales</div><h1>Pronósticos de fútbol</h1><div class="status"><span class="tag" id="status"></span><span id="stamp"></span></div></div></div></header>
-<main id="main"><div class="notice old" id="notice" role="status" hidden></div>
+<main id="main"><!--A82--><style>
+#r82{margin:0 0 20px;border:1px solid #cadfde;border-radius:16px;background:white;color:#102d3e;overflow:hidden}
+#r82 summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;background:#e5f5f1;font-size:16px;color:#064e49;cursor:pointer}
+#r82 summary::after{content:'Ver resultados ＋';font-size:13px;font-weight:700}
+#r82[open] summary::after{content:'Cerrar −'}
+#r82 summary span{font-size:13px;margin-right:auto}
+#r82 .inside82{padding:16px 20px}#r82 p{font-size:14px;line-height:1.5;margin:10px 0;color:#425f6b}
+#r82 .controls82{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+#r82 label{font-size:13px;font-weight:700;display:grid;gap:5px;flex:1;min-width:150px}
+#r82 select{width:100%;padding:10px;border:1px solid #bdcfd4;border-radius:9px;background:white;font-size:14px;font-weight:400}
+#r82 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#r82 th,#r82 td{text-align:right;border-bottom:1px solid #dfebed;padding:12px 6px}
+#r82 th{font-size:12px;color:#496471;background:#f6f9fa}#r82 th:first-child,#r82 td:first-child{text-align:left}
+#r82 strong{color:#00695d}#r82 .exp82{background:#f4f5fa;padding:12px;border-radius:9px}
+@media(max-width:560px){#r82 .inside82,#r82 summary{padding:12px}#r82 table{font-size:12px}#r82 th,#r82 td{padding:10px 3px}#r82 th{font-size:11px}#r82 summary span{order:3;width:100%}}
+</style>
+<details id="r82"><summary><b>Resultados de Astra</b><span id="r82total"></span></summary>
+<div class="inside82">
+<b>Motor base · Pronósticos publicados</b>
+<p id="r82time"></p>
+<div class="controls82">
+<label>Fecha del partido<select id="r82date"><option value="">Todas las fechas</option></select></label>
+<label>Versión del motor<select id="r82version"><option value="">Todas las versiones</option></select></label>
+<label>Mercado<select id="r82market"><option value="">Todos los mercados</option></select></label>
+</div>
+<p id="r82sample" aria-live="polite"></p>
+<table aria-label="Resultados publicados por mercado"><thead><tr><th>Mercado</th><th>Aciertos / total</th><th>Acierto</th><th>Confianza media</th></tr></thead><tbody id="r82body"></tbody></table>
+<p>Se toma la opción más probable del último corte verificado antes del inicio. Cada partido cuenta una vez por mercado con resultado disponible en tiempo reglamentario. La confianza media es la probabilidad asignada a esa opción. Con pocos partidos, el porcentaje puede variar mucho.</p>
+<p>Las versiones se numeran por orden de aparición en los resultados. «Sin identificar» agrupa pronósticos anteriores al registro de versiones. Estos aciertos no miden la rentabilidad de la cuota 1,30+.</p>
+<p class="exp82"><b>Laboratorio y modelos en evaluación</b><br>Las simulaciones históricas, el combinado, el filtro de confianza y los remates individuales quedan fuera de este recuento.</p>
+</div></details>
+<script>
+(()=>{
+const [stamp,current,rows]=[1798250410,1,[["2026-12-17",0,19,[[19,11,11.6284],[19,9,11.4873],[19,8,10.7919],[19,16,14.2514],[19,13,10.3639]]],["2026-12-18",1,11,[[11,8,6.2073],[11,5,7.0038],[11,4,6.6404],[11,8,8.42],[11,4,6.348]]],["2026-12-19",1,50,[[50,21,25.8792],[50,28,29.7548],[50,38,29.1378],[50,41,36.8682],[50,27,28.0245]]],["2026-12-20",1,40,[[40,23,21.0036],[40,30,24.2457],[40,25,23.2628],[40,32,29.6406],[40,28,22.1339]]],["2026-12-21",1,6,[[6,4,3.3449],[6,3,3.4079],[6,3,3.2914],[6,5,4.3523],[6,2,3.3286]]],["2026-12-22",1,2,[[2,2,1.424],[2,2,1.2467],[2,2,1.0288],[2,2,1.5207],[2,2,1.1072]]]]];
+const el=k=>document.getElementById('r82'+k),date=el('date'),version=el('version'),market=el('market');
+const names=['Resultado 1X2','Goles · 2,5','Ambos marcan','Gol en 1.ª parte','Córners · 9,5'];
+const pct=n=>(100*n).toFixed(1).replace('.',',')+' %';
+const fmt=d=>d.split('-').reverse().join('/');
+const dates=[...new Set(rows.map(r=>r[0]))].sort().reverse();
+dates.forEach(d=>date.add(new Option(fmt(d),d)));
+[...new Set(rows.map(r=>r[1]))].sort((a,b)=>b-a).forEach(v=>version.add(new Option(v?'V'+v+(v===current?' · Actual':''):'Sin identificar',v)));
+names.forEach((s,i)=>market.add(new Option(s,i)));
+el('total').textContent=rows.reduce((s,r)=>s+r[2],0)+' partidos finalizados'+(dates.length?' · '+fmt(dates.at(-1))+' – '+fmt(dates[0]):'');
+el('time').textContent='Cierre del '+new Date(stamp*1000).toLocaleString('es-CO',{timeZone:'America/Bogota',dateStyle:'medium',timeStyle:'short'})+' · Bogotá. Los resultados pueden ir un ciclo por detrás de los pronósticos.'+(Date.now()-stamp*1000>21600000?' Este cierre tiene más de seis horas.':'');
+function render(){
+ const a=rows.filter(r=>(!date.value||date.value===r[0])&&(!version.value||+version.value===r[1]));
+ const body=el('body');body.replaceChildren();
+ const n=a.reduce((s,r)=>s+r[2],0);
+ el('sample').textContent=n?n+' partidos en la selección · Muestra por mercado':'Sin partidos finalizados para esta selección.';
+ names.forEach((name,i)=>{
+ if(market.value!==''&&+market.value!==i)return;
+ const [total,hits,confidence]=a.reduce((s,r)=>s.map((v,j)=>v+r[3][i][j]),[0,0,0]);
+ const tr=body.insertRow();
+ [name,hits+' / '+total,total?pct(hits/total):'—',total?pct(confidence/total):'—'].forEach((v,j)=>{
+ const td=tr.insertCell();if(j===2)td.appendChild(document.createElement('strong')).textContent=v;else td.textContent=v;
+ });
+ });
+}
+[date,version,market].forEach(x=>x.addEventListener('change',render));render();
+})();
+</script>
+<!--/A82--><div class="notice old" id="notice" role="status" hidden></div>
 <div class="filters"><div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Buscar equipo o competición" placeholder="Buscar equipo o liga"></div>
 <select id="league" aria-label="Competición"><option value="">Competición</option></select>
 <select id="sort" aria-label="Ordenar partidos"><option value="t">Por hora</option><option value="top">Mayor probabilidad</option><option value="count">Más líneas</option></select><button id="reset">Limpiar</button></div>
