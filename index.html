@@ -573,4 +573,50 @@ $('saved').onclick=()=>{saved=true;clearFilters()};$('all').onclick=()=>{saved=f
 $('grid').onclick=()=>view('grid');$('list').onclick=()=>view('list');$('help').onclick=()=>$('guide').showModal();
 $('vigencia').onchange=()=>{$('soloCuota').checked=true;render()};$('soloCuota').onchange=()=>{if(!$('soloCuota').checked)$('vigencia').value='';render()};$('market').onchange=$('floor').onchange=$('search').oninput=$('league').onchange=$('sort').onchange=render;
 view(mode);state();render();setInterval(state,15000);if(document.addEventListener)document.addEventListener('visibilitychange',state);
+if(typeof window!=='undefined' && location.protocol==='https:' && data.online){
+ const campos=['market','floor','league','sort','search','conf5','vigencia','soloCuota']
+ const clave='astra-retomar-'+data.at
+ try{
+  const vista=JSON.parse(sessionStorage.getItem(clave))
+  sessionStorage.removeItem(clave)
+  if(vista && Date.now()-vista.at<60000){
+   for(const id of campos){
+    const el=$(id),v=vista.f[id]
+    if(id==='soloCuota')el.checked=v
+    else if(id==='search'||Array.from(el.options||[]).some(o=>o.value===v))el.value=v
+   }
+   if(entries.some(r=>r.day===vista.dia))active=vista.dia
+   saved=vista.saved;render()
+   requestAnimationFrame(()=>window.scrollTo(0,vista.y))
+  }
+ }catch{}
+ let checking=false,lastCheck=0
+ async function comprobarCorte(){
+  if(document.hidden||checking||Date.now()-lastCheck<60000||$('guide').open)return
+  checking=true;lastCheck=Date.now()
+  try{
+   const url=new URL(location.href)
+   url.search='?corte='+lastCheck
+   const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)})
+   if(!res.ok)return
+   const html=await res.text()
+   const start=html.indexOf('const data='),end=html.indexOf(', $=id=>',start)
+   if(start<0||end<0)return
+   const next=JSON.parse(html.slice(start+11,end))
+   if(!next.online||!Array.isArray(next.rows)||!Number.isSafeInteger(next.at)||next.at<data.at)return
+   if(next.at===data.at && !(next.ia135?.calculo>(data.ia135?.calculo||0)))return
+   if(document.hidden||$('guide').open)return
+   try{
+    const f=Object.fromEntries(campos.map(id=>[id,id==='soloCuota'?$(id).checked:$(id).value]))
+    sessionStorage.setItem('astra-retomar-'+next.at,JSON.stringify({at:Date.now(),f,dia:active,saved,y:window.scrollY}))
+   }catch{}
+   location.replace(url.href)
+  }catch{}finally{checking=false}
+ }
+ setInterval(comprobarCorte,300000)
+ document.addEventListener('visibilitychange',comprobarCorte)
+ window.addEventListener('online',comprobarCorte)
+ comprobarCorte()
+}
+
 </script></body></html>
